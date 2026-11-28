@@ -1,3 +1,6 @@
+import ProductGrid from '@/components/product-grid';
+import { api } from '@/lib/api';
+import { notFound } from 'next/navigation';
 import React from 'react';
 
 type Props = {
@@ -5,9 +8,18 @@ type Props = {
 }
 const CategoryPage = async ({params} : Props) => {
     const { slug } = await params;
+    const [category, products] = await Promise.all([
+        api.getCategoryBySlug(slug),
+        api.getProducts({ categorySlug: slug })
+    ]);
+    console.log(products);
+    if (!category) {
+        notFound();
+    }
     return (
         <div>
-            <p>Category: {slug}</p>
+           <h1>{category.name}</h1>
+           <ProductGrid products={products.items} />
         </div>
     );
 }

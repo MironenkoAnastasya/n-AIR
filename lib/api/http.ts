@@ -49,4 +49,9 @@ export const httpSource: DataSource = {
 
   getSellerById: (id) =>
     apiGetOrNull<Seller>(`/sellers/${encodeURIComponent(id)}`),
+    getProductsByIds: (ids) => {
+      const params = new URLSearchParams();
+      params.set("ids", ids.join(","));
+      return apiGet<Product[]>(`/products?${params}`);
+    },
 };

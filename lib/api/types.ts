@@ -6,4 +6,5 @@ export interface DataSource {
   getProducts(query?: ProductQuery): Promise<Paginated<Product>>;
   getProductBySlug(slug: string): Promise<Product | null>;
   getSellerById(id: string): Promise<Seller | null>;
+  getProductsByIds(ids: string[]): Promise<Product[]>;
 }

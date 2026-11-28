@@ -3,6 +3,7 @@ import Link from 'next/link';
 import React from 'react';
 import { Card, CardContent } from './ui/card';
 import Image from 'next/image';
+import AddToButton from './cart/add-to-button';
 
 const ProductCard = ({ product } : { product: Product }) => {
     return (
@@ -12,8 +13,11 @@ const ProductCard = ({ product } : { product: Product }) => {
                 <CardContent className=''>
                     <p>{product.title}</p>
                     <p>{product.price} грн</p>
+                    <AddToButton productId={product.id} inStock={product.stock>0} />
                     <p>{product.stock===0 ? 'Немає в наявності' : "В наявності"}</p>
+                    
                 </CardContent>
+            
                 
             </Card>
         </Link>

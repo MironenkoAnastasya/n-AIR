@@ -16,10 +16,10 @@ export const mockDataSource: DataSource = {
         await delay(200);
         const { categorySlug, page = 1, limit = 10 } = query;
         let list = products;
-
         if (categorySlug) {
             const category = categories.find(cat => cat.slug === categorySlug);
-          list = category?list.filter(product => product.categoryId === categorySlug): [];
+          list = category?list.filter(product => product.categoryId === category.id): [];
+          
 
         }
         const start = (page - 1) * limit;
@@ -38,4 +38,8 @@ export const mockDataSource: DataSource = {
         await delay(200);
         return sellers.find(seller => seller.id === id) || null;
       },
+        async getProductsByIds(ids: string[]) {
+          await delay(200);
+          return products.filter(product => ids.includes(product.id));
+        }
 }

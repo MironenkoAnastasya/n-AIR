@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import Link from 'next/link';
 import React from 'react';
+import CartCount from './cart/cart-count';
 
 const Header = async() => {
     const categories = await api.getCategories();
@@ -22,9 +23,7 @@ const Header = async() => {
                     ))}
                 </nav>
                 <div className='ml-auto'>
-                    <Link href="/cart" className="hover:underline">
-                        Cart
-                    </Link>
+                    <CartCount /> 
                 </div>
             </div>
         </header>
