@@ -18,3 +18,6 @@ export async function GET(request: NextRequest) {
   const products = await api.getProductsByIds(ids.sort());
   return NextResponse.json(products);
 }
+
+//API-маршрут (мостик): получает ID товаров из корзины и 
+// возвращает с сервера их актуальные данные (цены, названия, фото и остатки)
