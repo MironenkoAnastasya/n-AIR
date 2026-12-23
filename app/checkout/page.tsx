@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 
 const CheckoutPage = async () => {
     const pickupPoints = await api.getPickupPoints();
+
     
     return (
         <div>
